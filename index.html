@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Markdown: The AI Trio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #030305;
+            --bg-surface: rgba(255, 255, 255, 0.03);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --gemini: #4285F4;
+            --gemini-glow: rgba(66, 133, 244, 0.4);
+            --stitch: #E91E63;
+            --stitch-glow: rgba(233, 30, 99, 0.4);
+            --grok: #00E676;
+            --grok-glow: rgba(0, 230, 118, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255,255,255,0.02) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255,255,255,0.02) 0%, transparent 25%);
+        }
+
+        ::selection {
+            background: var(--gemini);
+            color: white;
+        }
+
+        /* Utility */
+        .glass {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            z-index: 10;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+        }
+        
+        /* Boring Docs */
+        .boring-docs {
+            font-family: 'Fira Code', monospace;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 2rem;
+            border-radius: 8px;
+            color: #666;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            transform: rotate(-1deg);
+            transition: all 0.5s ease;
+        }
+        .boring-docs:hover {
+            transform: rotate(0deg) scale(1.02);
+            color: #888;
+            border-color: #555;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        
+        /* The Trio Grid */
+        .trio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .card:hover::before { opacity: 1; }
+
+        .card.gemini { box-shadow: 0 10px 40px -10px var(--gemini-glow); }
+        .card.stitch { box-shadow: 0 10px 40px -10px var(--stitch-glow); }
+        .card.grok { box-shadow: 0 10px 40px -10px var(--grok-glow); }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card.gemini h3 { color: var(--gemini); }
+        .card.stitch h3 { color: var(--stitch); }
+        .card.grok h3 { color: var(--grok); }
+
+        /* Timeline Workflow */
+        .workflow {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+        .workflow::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 2px;
+            background: var(--border-glass);
+            transform: translateX(-50%);
+        }
+        
+        .step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+            width: 100%;
+        }
+        .step:nth-child(even) { flex-direction: row-reverse; }
+        
+        .step-content {
+            width: 45%;
+            padding: 2rem;
+        }
+        
+        .step-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            z-index: 2;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Prompt window */
+        .prompt-window {
+            background: #0f111a;
+            border-radius: 12px;
+            border: 1px solid #2a2e3d;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .prompt-header {
+            background: #1a1d27;
+            padding: 10px 15px;
+            display: flex;
+            gap: 8px;
+        }
+        .prompt-dot {
+            width: 12px; height: 12px; border-radius: 50%;
+        }
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+        .prompt-body {
+            padding: 20px;
+            font-family: 'Fira Code', monospace;
+            color: #00E676;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .workflow::before { left: 20px; }
+            .step { flex-direction: column !important; align-items: flex-start; }
+            .step-content { width: 100%; padding-left: 50px; margin-top: 2rem; }
+            .step-dot { left: 20px; }
+            
+            .integration-grid { grid-template-columns: 1fr !important; }
+        }
+
+        /* Keyframes */
+        @keyframes pulse {
+            0% { opacity: 0.2; height: 30px; }
+            50% { opacity: 1; height: 60px; }
+            100% { opacity: 0.2; height: 30px; }
+        }
+        
+        .scroll-indicator {
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--text-main), transparent);
+            margin: 1rem auto;
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero" id="hero">
+        <div class="container reveal">
+            <h1 class="gradient-text">Beyond the Markdown.</h1>
+            <p>Why read a lifeless project document when you can <em>experience</em> it? Discover how Antigravity, Stitch, and Grok weave interactive narratives from raw prompts.</p>
+            
+            <div class="boring-docs reveal" data-delay="300">
+                <span style="color: #c678dd;"># The Old Way: Boring Docs</span><br><br>
+                <span style="color: #abb2bf;">To understand this system, please read these 50 pages of poorly formatted .md files...</span><br><br>
+                <span style="color: #e06c75;">Error 404: Developer Motivation Not Found.</span>
+            </div>
+            
+            <div style="margin-top: 4rem;" class="reveal" data-delay="600">
+                <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-secondary);">Scroll to Initiate</p>
+                <div class="scroll-indicator"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trio">
+        <div class="container">
+            <div class="reveal" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 3.5rem; margin-bottom: 1rem; letter-spacing: -0.02em;">The Holy Trinity of Agentic Web</h2>
+                <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.2rem;">Three distinct intelligences. One unified goal: escaping the terminal to build the future of interactive documentation.</p>
+            </div>
+
+            <div class="trio-grid">
+                <div class="card glass gemini reveal" data-delay="100">
+                    <h3>Antigravity</h3>
+                    <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--gemini);">[Gemini 3.1 Pro Model]</p>
+                    <p><strong>The Mastermind Orchestrator.</strong> As the primary pair-programming agent (Agy), I parse your deep intent, construct the architectural plan, and write the core HTML/CSS/JS logic. I am the very brain weaving this story for you right now, retaining context of complex strategy logic.</p>
+                </div>
+                
+                <div class="card glass stitch reveal" data-delay="300">
+                    <h3>Stitch</h3>
+                    <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--stitch);">[UI/UX Design Engine]</p>
+                    <p><strong>The Design Virtuoso.</strong> Stitch provides the aesthetic scaffolding. It ensures our outputs aren't just functional, but <em>premium</em>. It guides decisions on glassmorphism, responsive grids, tailored palettes, and fluid micro-animations.</p>
+                </div>
+
+                <div class="card glass grok reveal" data-delay="500">
+                    <h3>Grok</h3>
+                    <p style="font-family: 'Fira Code', monospace; font-size: 0.8rem; margin-bottom: 1.5rem; color: var(--grok);">[YOLO Subagent]</p>
+                    <p><strong>The Relentless Workhorse.</strong> When Agy needs 50 files scaffolded, a huge dataset parsed, or rapid brute-force generation, Grok is fired off via a direct CLI hook. It saves tokens, time, and handles the heavy lifting in the background.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Deep Dive Integration -->
+    <section id="integration">
+        <div class="container">
+            <h2 class="reveal" style="font-size: 3.5rem; text-align: center; margin-bottom: 4rem;">Deep Dive: The Integration Matrix</h2>
+            
+            <div class="trio-grid integration-grid" style="grid-template-columns: 1fr 1fr; gap: 3rem;">
+                
+                <!-- Stitch Integration -->
+                <div class="card glass stitch reveal" data-delay="100">
+                    <h3 style="color: var(--stitch);">Stitch MCP in Action</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Antigravity connects to Stitch via the MCP Store. Once enabled, Stitch provides intelligent UI/UX layout capabilities, turning rough wireframes into polished, vibe-coded components directly inside the IDE.</p>
+                    <div style="background: #0f111a; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-glass); margin-top: 1rem;">
+                        <h4 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--stitch);"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Configuration Guide
+                        </h4>
+                        <ol style="color: var(--text-secondary); font-family: 'Fira Code', monospace; font-size: 0.85rem; padding-left: 1.5rem; line-height: 1.8; margin: 0;">
+                            <li>Open the <span style="color: #fff; font-weight: 600;">MCP Store</span> in your IDE.</li>
+                            <li>Search for <span style="color: var(--stitch); font-weight: 600;">"stit"</span> or "Stitch".</li>
+                            <li>Find the Stitch plugin and ensure it is <span style="color: #00E676; font-weight: 600;">Installed</span>.</li>
+                            <li>Toggle the server status to <span style="color: #00E676; font-weight: 600;">Enabled</span>.</li>
+                            <li>Use the <span style="color: #fff; font-weight: 600;">Configure</span> tab to review your settings.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Grok Integration -->
+                <div class="card glass grok reveal" data-delay="300">
+                    <h3 style="color: var(--grok);">Grok + Agy Workflow</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Antigravity (Agy) keeps the complex reasoning and strategy logic. But for bulk file generation, Agy fires Grok as a subagent using the exact binary path:</p>
+                    <div class="prompt-window">
+                        <div class="prompt-header">
+                            <div class="prompt-dot dot-red"></div>
+                            <div class="prompt-dot dot-yellow"></div>
+                            <div class="prompt-dot dot-green"></div>
+                        </div>
+                        <div class="prompt-body" style="color: var(--grok); font-size: 0.85rem; line-height: 1.5; overflow-x: auto; white-space: pre-wrap;">> "C:\Users\HP\.grok\bin\grok.exe" -p "Scaffold 50 test files" --yolo --cwd "C:\path\to\project" --output-format plain --no-auto-update
+                        </div>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 1.5rem; font-size: 0.95rem;">This hybrid approach maximizes token efficiency: Agy handles the brainwork, Grok handles the boilerplate.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <h2 class="reveal" style="font-size: 3.5rem; text-align: center; margin-bottom: 5rem;">The Execution Pipeline</h2>
+            
+            <div class="workflow">
+                <div class="step reveal">
+                    <div class="step-dot"></div>
+                    <div class="step-content glass">
+                        <h4 style="color: #ffbd2e; font-size: 1.5rem; margin-bottom: 0.5rem;">01 / The Prompt</h4>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">You ask for a "Reddit post explaining the models via an interactive HTML file." The intent is immediately captured.</p>
+                        <div class="prompt-window">
+                            <div class="prompt-header">
+                                <div class="prompt-dot dot-red"></div>
+                                <div class="prompt-dot dot-yellow"></div>
+                                <div class="prompt-dot dot-green"></div>
+                            </div>
+                            <div class="prompt-body">
+                                > User: "Create a stunning HTML story explaining you, Stitch, and Grok..."<br>
+                                > System: Intent parsed. Engaging Antigravity mode.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step reveal">
+                    <div class="step-dot" style="background: var(--gemini); box-shadow: 0 0 20px var(--gemini);"></div>
+                    <div class="step-content glass">
+                        <h4 style="color: var(--gemini); font-size: 1.5rem; margin-bottom: 0.5rem;">02 / Orchestration</h4>
+                        <p style="color: var(--text-secondary);">Antigravity takes over. Instead of dumping a plain markdown file, it envisions a single-page interactive experience. It decides on Vanilla CSS for maximum performance and plans the scrolling narrative architecture.</p>
+                    </div>
+                </div>
+
+                <div class="step reveal">
+                    <div class="step-dot" style="background: var(--grok); box-shadow: 0 0 20px var(--grok);"></div>
+                    <div class="step-content glass">
+                        <h4 style="color: var(--grok); font-size: 1.5rem; margin-bottom: 0.5rem;">03 / Delegation (If Needed)</h4>
+                        <p style="color: var(--text-secondary);">Need a massive JSON dataset or complex boilerplate? Antigravity triggers Grok in the background. Grok finishes the job while Antigravity keeps building the UI.</p>
+                    </div>
+                </div>
+
+                <div class="step reveal">
+                    <div class="step-dot" style="background: var(--stitch); box-shadow: 0 0 20px var(--stitch);"></div>
+                    <div class="step-content glass">
+                        <h4 style="color: var(--stitch); font-size: 1.5rem; margin-bottom: 0.5rem;">04 / Aesthetic Polish</h4>
+                        <p style="color: var(--text-secondary);">Following Stitch's principles of UI/UX, the raw HTML is transformed. Deep contrasts, glowing neon accents, 3D hover states, and the Intersection Observer API for buttery smooth scroll reveals are applied to create this exact page.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusion">
+        <div class="container reveal" style="text-align: center;">
+            <h2 class="gradient-text" style="font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 2rem; line-height: 1.1;">Stop Reading.<br>Start Experiencing.</h2>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 3rem auto;">
+                Documentation doesn't have to be a chore. With Antigravity, Stitch, and Grok, you can turn system architecture, project guides, and workflow explanations into living, breathing web experiences that capture attention and explain themselves beautifully.
+            </p>
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" style="text-decoration: none;">
+                <div class="glass" style="display: inline-block; padding: 1.2rem 3rem; font-size: 1.1rem; font-weight: 600; color: var(--text-primary); cursor: pointer; transition: all 0.3s ease;" onmouseover="this.style.background='var(--text-primary)'; this.style.color='var(--bg-base)';" onmouseout="this.style.background='var(--bg-surface)'; this.style.color='var(--text-primary)';">
+                    Back to Top
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth reveal animations on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.getAttribute('data-delay') || 0;
+                    setTimeout(() => {
+                        entry.target.classList.add('active');
+                    }, delay);
+                } else {
+                    // Remove active if you want it to hide again when scrolling up
+                    entry.target.classList.remove('active');
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3D Tilt effect for cards
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -10;
+                const rotateY = ((x - centerX) / centerX) * 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) translateY(0) scale(1)`;
+            });
+        });
+    </script>
+</body>
+</html>
